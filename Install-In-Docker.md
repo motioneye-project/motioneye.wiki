@@ -1,3 +1,8 @@
+## DEPRECATED
+* Below instructions are for the old Python 2 based version of motionEye.
+* Please refer to our new install instructions for the new Python 3 based version: https://github.com/motioneye-project/motioneye/pkgs/container/motioneye
+* Please open an issue at https://github.com/motioneye-project/motioneye/issues if you can update below instructions.
+
 There are three options to run motionEye in Docker. <br>
 [Method 1](https://github.com/ccrisan/motioneye/wiki/Install-In-Docker#image-from-docker-hub) (easiest) is to use the automatically built and published Docker images from Docker Hub. Unfortunately the automatic image creation is not yet available for stable releases of motionEye, but it will be available with the next release. The currently existing images are built from the actual development in the `dev` branch. Images for x86 and Raspberry Pi architectures are available. <br>
 [Method 2](https://github.com/ccrisan/motioneye/wiki/Install-In-Docker#build-instructions) is a bit more complex creating the image on your own. <br>
