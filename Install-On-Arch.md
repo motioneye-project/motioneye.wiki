@@ -1,3 +1,8 @@
+## DEPRECATED
+* Below instructions are for the old Python 2 based version of motionEye.
+* Please refer to our new install instructions for the new Python 3 based version: https://github.com/motioneye-project/motioneye#installation
+* Please open an issue at https://github.com/motioneye-project/motioneye/issues if you can update below instructions.
+
 ### Before Proceeding
 
 * Read the general [[Installation|Installation]] page first.
