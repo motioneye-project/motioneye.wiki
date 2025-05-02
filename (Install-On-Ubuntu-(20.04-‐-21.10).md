@@ -1,3 +1,8 @@
+## DEPRECATED
+* Below instructions are for the old Python 2 based version of motionEye.
+* Please refer to our new install instructions for the new Python 3 based version: https://github.com/motioneye-project/motioneye#installation
+* Please open an issue at https://github.com/motioneye-project/motioneye/issues if you can update below instructions.
+
 ### Before Proceeding
 * Read the general [[Installation|Installation]] page first.
 * These instructions apply to Ubuntu LTS distributions (20.04). They may work for other Ubuntu distributions (20.10 *EOL*, 21.04 *EOL* , 21.10 EOL July 2022) and derivatives (such as *Linux Mint*) but they may not have been tested. As of 28 Jan, 2022 motionEye has been Development Limbo. Ubuntu 22.04 is currently broken (uses a broken version of libmicrohttpd12 0.9.75-3). 
