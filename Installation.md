@@ -33,7 +33,7 @@ Choose one of the following specific install instructions. When you're done, you
 * [[Install On Debian 10 Buster or Earlier|Install-On-Debian]]
 * [[Install On Debian 11 Bullseye or Later|Install-on-Debian-11-(Bullseye)]]
 * [[Install On Ubuntu (19.10 or Earlier)|Install-On-Ubuntu-(19.10-or-Earlier)]]
-* [[Install On Ubuntu (20.04 - 21.10)|(Install-On-Ubuntu-(20.04---21.10)]]
+* [[Install On Ubuntu (20.04 - 21.10)|(Install-On-Ubuntu-(20.04-‐-21.10)]]
 * [[Install On Raspbian 10 Buster Legacy or Earlier|Install-On-Raspbian]]
 * [[Install On Raspbian 11 Bullseye or later|Install-on-Raspbian-Bullseye]]
 * [[Install On Fedora|Install-On-Fedora]]
