@@ -9,5 +9,5 @@ You can support the development of motionEye by making a small donation.
 
 Follow the [installation instructions](https://github.com/ccrisan/motioneye/wiki/Installation) to install motionEye on your Linux machine.
 
-If you own a single-board computer, such as a Raspberry PI, you may want to take a look at [motionEyeOS](https://github.com/motioneye-project/motioneyeos/wiki) instead.
+If you own a single-board computer, such as a Raspberry Pi, you may want to take a look at [motionEyeOS](https://github.com/motioneye-project/motioneyeos/wiki) instead.
 
