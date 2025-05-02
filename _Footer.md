@@ -1,1 +1,1 @@
-[home](https://github.com/motioneye-project/motioneye/wiki) | [installation](https://github.com/motioneye-project/motioneye#installation] | [[faq|FAQ]]
+[home](https://github.com/motioneye-project/motioneye/wiki) | [installation](https://github.com/motioneye-project/motioneye#installation) | [[faq|FAQ]]
