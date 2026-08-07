@@ -18,12 +18,11 @@ Make sure that:
 
 ### Legacy MMAL camera stack
 
-(Not compatible with the Raspberry Pi Camera Module 3)
-
 Applies to:
 
 * Raspberry Pi OS Buster and earlier
 * Raspberry Pi OS Bullseye with the Legacy Camera option enabled (`raspi-config` → Interface Options → Legacy Camera)
+* Not compatible with the Raspberry Pi Camera Module 3
 
 Make sure that:
 
