@@ -1,27 +1,71 @@
 
 * [Raspberry PI Camera Module Not Detected](#raspberrypi-camera-module-not-detected)
+* [Legacy MMAL camera stack](#Legacy-MMAL-camera-stack)
+* [Libcamera camera stack](#Libcamera-camera-stack)
 * [Camera Frame Keeps Showing No Camera Symbol](#camera-frame-keeps-showing-no-camera-symbol)
 * [Getting The Log File](#getting-the-log-file)
 
 
 ***
 
-### Raspberry PI Camera Module Not Detected
+### Raspberry Pi Camera Module Not Detected
 
 Make sure that:
- * you have connected the camera to the right port; the Raspberry PI has two identical ports for the camera module and for the touchscreen)
- * the cable/ribbon/connector is properly connected and not damaged
- * you have loaded the `bcm2835-v4l2` kernel module, by adding it to `/etc/modules` and rebooting afterwards
- * you have enabled the camera using `raspi-config`
- * you have allocated at least 128 MB of RAM to the GPU
- * you are using a genuine camera module, not a "compatible" one
- * the command `raspistill -o cam.jpg` captures an image from the camera, without complaining
 
-The special file `/dev/video0` should be present when all of the above are met.
+* you have connected the camera to the right port, the Raspberry PI has two identical ports for the camera module and for the display module
+* the ribbon cable is fully inserted, correctly oriented, and not damaged
+* you are using a genuine Raspberry Pi camera module supported by your camera stack
+
+### Legacy MMAL camera stack
+
+(Not compatible with the Raspberry Pi Camera Module 3)
+
+Applies to:
+
+* Raspberry Pi OS Buster and earlier
+* Raspberry Pi OS Bullseye with the Legacy Camera option enabled (`raspi-config` → Interface Options → Legacy Camera)
+
+Make sure that:
+
+* the `bcm2835-v4l2` kernel module is loaded (for example by adding it to `/etc/modules`) and reboot afterwards
+* you have enabled the camera using `raspi-config` 
+* you have allocated at least 128 MB of RAM to the GPU
+* the command `raspistill -o cam.jpg` captures an image from the camera, without complaining
+
+### Libcamera camera stack
+
+Applies to:
+
+* Raspberry Pi OS Bullseye (default camera stack)
+* Raspberry Pi OS Bookworm and later
+* 64-bit operating systems only (an upstream issue currently prevents this approach from working on 32-bit systems)
+* After following the official installation [instructions](https://github.com/motioneye-project/motioneye) 
+
+The libcamera camera stack is not yet natively supported by Motion 4.7. The recommended approach is to use [libcamerify](https://motion-project.github.io/motion_config.html#basic_setup_picam).
+
+Before configuring motionEye, verify that the camera is detected and that both commands complete without complaining:
+```
+rpicam-hello --list-cameras
+rpicam-hello
+```
+Then install the required packages:
+
+```
+sudo apt install libcamera-v4l2 libcamera-tools
+```
+
+Configure the motionEye service to start through `libcamerify`:
+
+```
+sudo sed -i 's|^ExecStart=/usr/local/bin/meyectl|ExecStart=/usr/bin/libcamerify /usr/local/bin/meyectl|' /etc/systemd/system/motioneye.service
+sudo systemctl daemon-reload
+sudo systemctl restart motioneye
+```
+When adding the camera in motionEye, make sure the selected Camera Device in the Video Device section of the GUI matches the device node (`/dev/video*`) reported by `v4l2-ctl --list-devices` for your camera. With only a single camera attached, this will usually be `/dev/video0`.
 
 ### Camera Frame Keeps Showing No Camera Symbol
 
-Make sure you have set the *Frame Rate Dimmer* preference to a value greater than 0.
+Make sure you have set the "Frame Rate Dimmer" preference to a value greater than 0.
 
 ### Getting The Log File
 
