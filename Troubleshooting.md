@@ -39,7 +39,7 @@ Applies to:
 * Raspberry Pi OS Bullseye (default camera stack)
 * Raspberry Pi OS Bookworm and later
 * 64-bit operating systems only (an upstream issue currently prevents this approach from working on 32-bit systems)
-* After following the official installation [instructions](https://github.com/motioneye-project/motioneye) 
+* After following the official installation [instructions](https://github.com/motioneye-project/motioneye#installation) 
 
 The libcamera camera stack is not yet natively supported by Motion 4.7. The recommended approach is to use [libcamerify](https://motion-project.github.io/motion_config.html#basic_setup_picam).
 
