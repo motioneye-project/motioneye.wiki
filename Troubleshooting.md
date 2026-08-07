@@ -40,7 +40,7 @@ Applies to:
 * 64-bit operating systems only (an upstream issue currently prevents this approach from working on 32-bit systems)
 * After following the official installation [instructions](https://github.com/motioneye-project/motioneye#installation) 
 
-The libcamera camera stack is not yet natively supported by Motion 4.7. The recommended approach is to use [libcamerify](https://motion-project.github.io/motion_config.html#basic_setup_picam).
+The libcamera camera stack is not yet natively supported by Motion 4.7. The recommended approach is to use [libcamerify](https://motion-project.github.io/motion_config.html#basic_setup_picam), which provides a V4L2 compatibility layer, allowing the camera to be added to motionEye as a V4L2 device..
 
 Before configuring motionEye, verify that the camera is detected and that both commands complete without complaining:
 ```
@@ -60,7 +60,7 @@ sudo sed -i 's|^ExecStart=/usr/local/bin/meyectl|ExecStart=/usr/bin/libcamerify 
 sudo systemctl daemon-reload
 sudo systemctl restart motioneye
 ```
-When adding the camera in motionEye, make sure the selected Camera Device in the Video Device section of the GUI matches the device node (`/dev/video*`) reported by `v4l2-ctl --list-devices` for your camera. With only a single camera attached, this will usually be `/dev/video0`.
+After adding the camera in motionEye, make sure the selected Camera Device in the Video Device section of the GUI matches the device node (`/dev/video*`) reported by `v4l2-ctl --list-devices` for your camera. With only a single camera attached, this will usually be `/dev/video0`.
 
 ### Camera Frame Keeps Showing No Camera Symbol
 
