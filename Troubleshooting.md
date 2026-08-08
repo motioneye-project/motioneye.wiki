@@ -8,7 +8,7 @@
 
 ***
 
-### Raspberry Pi Camera Module Not Detected
+### Raspberry PI Camera Module Not Detected
 
 Make sure that:
 
@@ -22,6 +22,7 @@ Applies to:
 
 * Raspberry Pi OS Buster and earlier
 * Raspberry Pi OS Bullseye with the Legacy Camera option enabled (`raspi-config` → Interface Options → Legacy Camera)
+* Only supported by Motion version 4.6 and earlier
 * Not compatible with the Raspberry Pi Camera Module 3
 
 Make sure that:
