@@ -2,6 +2,7 @@
 * [Raspberry PI Camera Module Not Detected](#raspberrypi-camera-module-not-detected)
 * [Legacy MMAL camera stack](#Legacy-MMAL-camera-stack)
 * [Libcamera camera stack](#Libcamera-camera-stack)
+* [Raspberry Pi NoIR cameras](#Raspberry-Pi-NoIR-cameras)
 * [Camera Frame Keeps Showing No Camera Symbol](#camera-frame-keeps-showing-no-camera-symbol)
 * [Getting The Log File](#getting-the-log-file)
 
@@ -48,10 +49,12 @@ Before configuring motionEye, verify that the camera is detected and that both c
 rpicam-hello --list-cameras
 rpicam-hello
 ```
+
 Then install the required packages:
 
 ```
 sudo apt install libcamera-v4l2 libcamera-tools
+
 ```
 
 Configure the motionEye service to start through `libcamerify`:
@@ -61,7 +64,47 @@ sudo sed -i 's|^ExecStart=/usr/local/bin/meyectl|ExecStart=/usr/bin/libcamerify 
 sudo systemctl daemon-reload
 sudo systemctl restart motioneye
 ```
+
 After adding the camera in motionEye, make sure the selected Camera Device in the Video Device section of the GUI matches the device node (`/dev/video*`) reported by `v4l2-ctl --list-devices` for your camera. With only a single camera attached, this will usually be `/dev/video0`.
+
+### Raspberry PI NoIR cameras
+
+When using a Raspberry Pi NoIR camera with the `libcamera` camera stack, the image may appear blue or green due to incorrect colour balance. This is because the default `libcamera` tuning file is intended for standard camera modules. NoIR cameras require a dedicated `*_noir.json` tuning file, which can be selected manually by setting an environment variable in the motionEye systemd service.
+
+First, determine your camera model:
+
+```bash
+rpicam-hello --list-cameras
+```
+
+Then list the available tuning files. The location depends on your Raspberry Pi model:
+
+```bash
+# Raspberry Pi 4 and earlier
+ls /usr/share/libcamera/ipa/rpi/vc4/
+
+# Raspberry Pi 5 and later
+ls /usr/share/libcamera/ipa/rpi/pisp/
+```
+
+Edit the motionEye systemd service:
+
+```bash
+sudo nano /etc/systemd/system/motioneye.service
+```
+
+Under the `[Service]` section, add the following environment variable, replacing `/vc4/ov5647_noir.json` with the correct path and NoIR tuning file for your camera:
+
+```ini
+Environment=LIBCAMERA_RPI_TUNING_FILE=/usr/share/libcamera/ipa/rpi/vc4/ov5647_noir.json
+```
+
+Finally, reload the systemd configuration and restart motionEye:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart motioneye
+```
 
 ### Camera Frame Keeps Showing No Camera Symbol
 
