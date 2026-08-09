@@ -41,7 +41,7 @@ Applies to:
 * 64-bit operating systems only (an upstream issue currently prevents this approach from working on 32-bit systems)
 * After following the official installation [instructions](https://github.com/motioneye-project/motioneye#installation) 
 
-The libcamera camera stack is not yet natively supported by Motion 4.7. The [recommended approach](https://motion-project.github.io/motion_config.html#basic_setup_picam) is to use libcamerify, which provides a V4L2 compatibility layer, allowing the camera to be added to motionEye as a V4L2 device.
+The libcamera camera stack is not yet natively supported by Motion 4.7. The [recommended approach](https://motion-project.github.io/motion_config.html#basic_setup_picam) is to use libcamerify, which provides a V4L2 API on top of libcamera, allowing the camera to be added to motionEye as a V4L2 device.
 
 Before configuring motionEye, verify that the camera is detected and that both commands complete without complaining:
 ```
