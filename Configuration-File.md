@@ -10,11 +10,11 @@ Defines the folder for the various configuration files used by motionEye. These 
 
 ##### `run_path`
 
-Defines the folder where pid files are created. This folder must be writable by the user with which motionEye runs. Defaults to the first of the following which exists: `/run`, `/var/run`, `/tmp`, `/var/tmp`.
+Defines the folder where pid files are created. This folder must be writable by the user with which motionEye runs. Defaults to the first of the following which exists: `/run`, `/var/run`.
 
 ##### `log_path`
 
-Defines the folder where log files are created. This folder must be writable by the user with which motionEye runs. Defaults to the first of the following which exists: `/log`, `/var/log`, `/tmp`, `/var/tmp`, `run_path`.
+Defines the folder where log files are created. This folder must be writable by the user with which motionEye runs. Defaults to the first of the following which exists: `/log`, `/var/log`, `run_path`.
 
 ##### `media_path`
 
@@ -23,6 +23,10 @@ Defines the folder where the media files are created, by default. This folder mu
 ##### `log_level`
 
 Changes the log level of motionEye as well as of the motion daemon started by motionEye. Accepted values are `quiet`, `error`, `warning`, `info` and `debug`. Defaults to `info`.
+
+##### `log_to_file`
+
+Set this to `true` to enable logging to files in `log_path` (`motioneye.log`, `motion.log`) instead of standard error (motionEye) and syslog (motion, or standard error where there is no syslog, e.g. in a container). The `log_path` setting above only has an effect when this is enabled. Accepted values are `false` and `true`. Defaults to `false`.
 
 ##### `listen`
 
@@ -74,23 +78,15 @@ Configures the timeout in seconds after which an idle internal MJPEG client is c
 
 ##### `smb_shares`
 
-Set this to `true` to enable management of SMB (network) shares (requires motionEye to run as root). Defaults to `false`.
+Set this to `true` to enable management of SMB (network) shares. This option usually requires motionEye to run as root. Defaults to `false`.
 
 ##### `smb_mount_root`
 
 Sets the directory where the SMB mount points will be created. Defaults to `/media`.
 
-##### `wpa_supplicant_conf`
-
-Defines the path to the `wpa_supplicant` configuration file used by the system. Set this to enable wifi management from the UI. This is disabled by default.
-
-##### `local_time_file`
-
-Defines the path to the `localtime` configuration file used by the system. Set this to enable time zone management from the UI. This is disabled by default.
-
 ##### `enable_reboot`
 
-Enables shutdown and rebooting after changing system settings (such as wifi settings or time zone). This option requires motionEye to run as root. Defaults to `false`.
+Set this to `true` to enable shutdown and reboot buttons in the UI. This option usually requires motionEye to run as root. Defaults to `false`.
 
 ##### `smtp_timeout`
 
