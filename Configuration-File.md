@@ -6,15 +6,15 @@ motionEye uses a configuration file (usually called `motioneye.conf`) that allow
 
 ##### `conf_path`
 
-Defines the folder for the various configuration files used by motionEye. These include `motion.conf`, `thread-*.conf` (both used by the *motion* daemon). This folder must be writable by the user with which motionEye runs. Defaults to `/etc/motioneye`.
+Defines the folder for the various configuration files used by motionEye. These include `motion.conf`, `camera-*.conf` (both used by the *motion* daemon). This folder must be writable by the user with which motionEye runs. Defaults to `/etc/motioneye`.
 
 ##### `run_path`
 
-Defines the folder where pid files are created. This folder must be writable by the user with which motionEye runs. Defaults to the first of the following which exists: `/run`, `/var/run`.
+Defines the folder where motionEye's PID file is created, only when running in background mode (`-b`). This folder must be writable by the user with which motionEye runs in that mode. Defaults to the first of the following which exists: `/run`, `/var/run`.
 
 ##### `log_path`
 
-Defines the folder where log files are created. This folder must be writable by the user with which motionEye runs. Defaults to the first of the following which exists: `/log`, `/var/log`, `run_path`.
+Defines the folder where log files are created. This folder must exist and be writable by the user with which motionEye runs when file logging is enabled. The systemd service does not create it automatically. Defaults to the first of the following which exists: `/log`, `/var/log`, `run_path`.
 
 ##### `media_path`
 
@@ -26,7 +26,7 @@ Changes the log level of motionEye as well as of the motion daemon started by mo
 
 ##### `log_to_file`
 
-Set this to `true` to enable logging to files in `log_path` (`motioneye.log`, `motion.log`) instead of standard error (motionEye) and syslog (motion, or standard error where there is no syslog, e.g. in a container). The `log_path` setting above only has an effect when this is enabled. Accepted values are `false` and `true`. Defaults to `false`.
+Set this to `true` to enable logging to files in `log_path` (`motioneye.log`, `motion.log`) instead of standard error (motionEye) and syslog (motion, or standard error where there is no syslog, e.g. in a container). The `log_path` setting above only has an effect when this is enabled. File logging is also enabled by `-l` and forced by background mode (`-b`). Accepted values are `false` and `true`. Defaults to `false`.
 
 ##### `listen`
 
@@ -36,17 +36,25 @@ Defines the IP address on which the motionEye server will listen. Use `0.0.0.0` 
 
 Defines the TCP port on which the motionEye server will listen. Defaults to `8765`.
 
+##### `trusted_proxies`
+
+Defines a comma-separated list of reverse proxy IP addresses or networks whose `X-Forwarded-For` headers are trusted for login rate limiting. Write the list without quotes, e.g. `127.0.0.1`. The proxy must include the actual client IP; otherwise clients behind it share one login rate limit. Defaults to an empty list.
+
 ##### `motion_binary`
 
 Instructs motionEye to use a specific *motion* daemon. The path will be automatically detected by default, using the `PATH` environment variable.
 
 ##### `motion_control_localhost`
 
-Set this to `false` to restrict the motion daemon's HTTP control server to listen on all interfaces. Defaults to `true`.
+Set this to `false` to allow the motion daemon's HTTP control server to listen on all interfaces instead of localhost only. Defaults to `true`.
 
 ##### `motion_control_port`
 
 Defines the TCP port for the motion daemon's HTTP control server. Defaults to `7999`.
+
+##### `motion_control_authentication`
+
+Sets the credentials for the motion daemon's HTTP control server, in `username:password` format, using Basic authentication. motionEye sends these credentials automatically. Recommended when `motion_control_localhost` is `false`. Unset by default, disabling authentication.
 
 ##### `motion_check_interval`
 
@@ -100,21 +108,21 @@ Configures the timeout in seconds to wait for media files list. Defaults to `120
 
 Configures the timeout in seconds to wait for media files list, when sending emails. Defaults to `10`.
 
+##### `list_media_timeout_telegram`
+
+Configures the timeout in seconds to wait for media files list, when sending Telegram notifications. Defaults to `10`.
+
 ##### `zip_timeout`
 
-Configures the timeout in seconds to wait for zip file creation. Defaults to `300`.
+Configures the timeout in seconds to wait for zip file creation. Defaults to `500`.
 
 ##### `timelapse_timeout`
 
-Configures the timeout in seconds to wait for timelapse file creation. Defaults to `300`.
+Configures the timeout in seconds to wait for timelapse file creation. Defaults to `500`.
 
 ##### `add_remove_cameras`
 
 Set this to `false` to disable adding and removing of cameras from the UI. Defaults to `true`.
-
-##### `validate_certs`
-
-Controls whether HTTPS/SSL certificates are validated by various clients used by motionEye, or not. Defaults to `true`.
 
 ##### `password_hook`
 
@@ -123,3 +131,7 @@ Sets the full path to an external program to be executed whenever a password cha
 ##### `server_name`
 
 Overrides the server hostname.
+
+##### `normal_session_expiry_hours`
+
+Sets the lifetime in hours of the surveillance user's session cookie. Values below `1` are treated as `1` hour. Defaults to `720` (30 days).
