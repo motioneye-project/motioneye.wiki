@@ -26,7 +26,7 @@ Changes the log level of motionEye as well as of the motion daemon started by mo
 
 ##### `log_to_file`
 
-Set this to `true` to enable logging to files in `log_path` (`motioneye.log`, `motion.log`) instead of standard error (motionEye) and syslog (motion, or standard error where there is no syslog, e.g. in a container). The `log_path` setting above only has an effect when this is enabled. File logging is also enabled by `-l` and forced by background mode (`-b`). Accepted values are `false` and `true`. Defaults to `false`.
+Set this to `true` to enable logging to files in `log_path` (`motioneye.log`, `motion.log`) instead of standard error (motionEye) and syslog (motion, or standard error where there is no syslog, e.g. in a container). The `log_path` setting above only has an effect when this is enabled. File logging is also enabled by the `-l` command line option of `meyectl`. Starting motionEye in background mode with `meyectl startserver -b` always enables file logging. Accepted values are `false` and `true`. Defaults to `false`.
 
 ##### `listen`
 
