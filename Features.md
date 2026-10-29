@@ -5,3 +5,4 @@
 * **JPEG** files for still images, **AVI** files for videos
 * **timelapse** movies
 * uploading media files to **Google Drive** and **Dropbox**
+* show and configure the cameras of other motionEye servers as **remote cameras** (see [[Remote motionEye Cameras]])
