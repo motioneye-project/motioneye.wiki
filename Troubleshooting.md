@@ -60,7 +60,7 @@ sudo apt install libcamera-v4l2 libcamera-tools
 Configure the motionEye service to start through `libcamerify`:
 
 ```
-sudo sed -i 's|^ExecStart=/usr/local/bin/meyectl|ExecStart=/usr/bin/libcamerify /usr/local/bin/meyectl|' /etc/systemd/system/motioneye.service
+sudo sed -i '/libcamerify/! s|^ExecStart=|&/usr/bin/libcamerify |' /etc/systemd/system/motioneye.service
 sudo systemctl daemon-reload
 sudo systemctl restart motioneye
 ```
