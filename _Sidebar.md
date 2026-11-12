@@ -14,6 +14,7 @@
  * [[Action Buttons]]
  * [[Monitoring Commands]]
  * [[Set up a working schedule]]
+ * [[Motion Conversion Specifiers]]
 
 #### [[Troubleshooting]]
 
