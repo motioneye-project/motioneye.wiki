@@ -50,7 +50,32 @@ rpicam-hello --list-cameras
 rpicam-hello
 ```
 
-Then install the required packages:
+#### motionEye 0.45.0 and later
+
+motionEye loads libcamera's V4L2 compatibility layer itself, for Motion and for the camera detection, when its path is set as `libcamera_v4l2` in `/etc/motioneye/motioneye.conf`. `motioneye_init` does both, installing the `libcamera-v4l2` package and setting the path; on a Raspberry Pi it asks for it, or it can be given on the command line:
+
+```
+sudo /opt/motioneye/bin/motioneye_init --libcamera
+```
+
+To set it up by hand instead, install the package, look up the path of `v4l2-compat.so`, and add it to `/etc/motioneye/motioneye.conf`:
+
+```
+sudo apt install libcamera-v4l2
+dpkg -L libcamera-v4l2 | grep '/v4l2-compat\.so$'
+```
+
+```
+libcamera_v4l2 /usr/libexec/aarch64-linux-gnu/libcamera/v4l2-compat.so
+```
+
+Then restart motionEye with `sudo systemctl restart motioneye`. Starting the service through `libcamerify`, as below, is not needed any more.
+
+Other V4L2 cameras on the same system, like USB webcams, are then seen through the layer too: they have no controls (brightness etc.) and are listed by their libcamera name. While Motion uses a camera, its resolutions cannot be read through the layer, so a common list of resolutions is offered. Motion 4.7.0 or newer is recommended: older versions leave zombie processes behind, and before 4.6.0 they fail on arm64.
+
+#### motionEye 0.44.0 and earlier
+
+Install the required packages:
 
 ```
 sudo apt install libcamera-v4l2 libcamera-tools
@@ -64,6 +89,8 @@ sudo sed -i '/libcamerify/! s|^ExecStart=|&/usr/bin/libcamerify |' /etc/systemd/
 sudo systemctl daemon-reload
 sudo systemctl restart motioneye
 ```
+
+#### Choosing the camera device
 
 After adding the camera in motionEye, make sure the listed "Camera Device" in the "Video Device" section of the GUI matches the device node (`/dev/video*`) reported by `v4l2-ctl --list-devices` for your camera. With only a single camera attached, this will usually be `/dev/video0`.
 
