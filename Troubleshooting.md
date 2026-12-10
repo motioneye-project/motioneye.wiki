@@ -4,6 +4,7 @@
 * [Libcamera camera stack](#Libcamera-camera-stack)
 * [Raspberry Pi NoIR cameras](#Raspberry-Pi-NoIR-cameras)
 * [Camera Frame Keeps Showing No Camera Symbol](#camera-frame-keeps-showing-no-camera-symbol)
+* [HTTPS Camera Is Refused](#https-camera-is-refused-certificate-verify-failed)
 * [Getting The Log File](#getting-the-log-file)
 
 
@@ -136,6 +137,26 @@ sudo systemctl restart motioneye
 ### Camera Frame Keeps Showing No Camera Symbol
 
 Make sure you have set the "Frame Rate Dimmer" preference to a value greater than 0.
+
+### HTTPS Camera Is Refused: "certificate verify failed"
+
+When a network camera or a simple MJPEG camera with an `https://` URL is added, motionEye tests the URL and checks the camera's certificate. A self-signed certificate fails that check. From 0.45.0 on the Add Camera dialog then shows `certificate verify failed: self-signed certificate`; on 0.44.0 it keeps waiting and ends with a generic error.
+
+#### motionEye 0.45.0 and later
+
+Turn off *Verify certificate* in the Add Camera dialog. The switch shows once the URL starts with `https://`. It applies to the test in that dialog only and is not saved: afterwards motion fetches the stream, and motion does not check certificates.
+
+The old `validate_certs` option is gone. A leftover line in `motioneye.conf` only gives a warning at start.
+
+To keep the check on instead, add the camera's certificate to the trusted certificates of the system motionEye runs on (in Docker that is the container), and add the camera by the name or IP address the certificate is issued for. On Debian: save the certificate as a `.crt` file in `/usr/local/share/ca-certificates/`, run `update-ca-certificates` and restart motionEye.
+
+A simple MJPEG camera is loaded by your browser, not by motionEye. The browser has to trust the certificate too, or the picture stays empty.
+
+#### motionEye 0.44.0 and earlier
+
+Set `validate_certs false` in `motioneye.conf` and restart motionEye. Also type the port in the URL (`https://camera:443/...`): without one, the test asks port 80.
+
+For a remote motionEye camera, see [[Remote motionEye Cameras]].
 
 ### Getting The Log File
 
